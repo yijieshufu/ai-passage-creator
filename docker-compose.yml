@@ -1,5 +1,5 @@
 # ========================================
-# AI 爆款文章创作器 - Docker Compose 配置
+# AI创写工坊 - Docker Compose 配置
 # ========================================
 # 使用方法：
 #   1. 复制 .env.example 为 .env 并填写 API Key
@@ -28,6 +28,7 @@ services:
       - ./sql/add_phase_fields.sql:/docker-entrypoint-initdb.d/03_add_phase_fields.sql:ro
       - ./sql/add_article_style.sql:/docker-entrypoint-initdb.d/04_add_article_style.sql:ro
       - ./sql/add_vip_payment.sql:/docker-entrypoint-initdb.d/05_add_vip_payment.sql:ro
+      - ./sql/add_user_api_config.sql:/docker-entrypoint-initdb.d/06_add_user_api_config.sql:ro
     networks:
       - app-network
     healthcheck:
@@ -94,6 +95,9 @@ services:
       
       # AI 配置（必需）
       DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:?请在 .env 中设置 DASHSCOPE_API_KEY}
+
+      # OpenAI 配置（可选）
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       
       # Pexels 配置（必需）
       PEXELS_API_KEY: ${PEXELS_API_KEY:?请在 .env 中设置 PEXELS_API_KEY}

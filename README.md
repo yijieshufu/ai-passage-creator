@@ -1,8 +1,8 @@
-# AI 爆款文章创作器 ✍️
+# AI创写工坊 ✍️
 
 <div align="center">
 
-**AI 爆款文章创作器**
+**AI创写工坊**
 
 基于多智能体协作，自动完成从选题、大纲、正文到配图的全流程图文创作
 
@@ -16,7 +16,7 @@
 
 ## 🏗 项目简介
 
-AI 爆款文章创作器是一个基于 **Spring AI Alibaba** 构建的智能图文创作平台，通过 **5 个智能体协作** 完成从选题到图文文章的全自动创作，每个阶段都支持用户介入，实现人机协作的创作体验。
+AI创写工坊是一个基于 **Spring AI Alibaba** 构建的智能图文创作平台，通过 **5 个智能体协作** 完成从选题到图文文章的全自动创作，每个阶段都支持用户介入，实现人机协作的创作体验。
 
 ```
 阶段1: 选题 → 生成 3-5 个标题方案 → 用户选择
@@ -270,7 +270,7 @@ docker compose down -v
 ## 📁 项目结构
 
 ```
-├── src/main/java/com/yupi/template/
+├── src/main/java/com/aicreator/workshop/
 │   ├── agent/                       # 智能体模块
 │   │   ├── agents/                  # 各智能体实现
 │   │   │   ├── TitleGeneratorAgent.java
@@ -446,6 +446,6 @@ public class NewMethodService implements ImageSearchService {
 - [Stripe 支付配置](STRIPE_SETUP.md) - 支付功能配置指南
 - [项目架构概览](PROJECT_OVERVIEW.md) - 详细技术架构文档
 
-## 👨‍💻 作者
+## 👨‍💻 关于
 
-<a href="https://codefather.cn">编程导航学习圈</a>
+<a href="#">AI创写工坊</a> - AI 智能文章创作平台

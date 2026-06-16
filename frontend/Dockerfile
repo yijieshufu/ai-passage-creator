@@ -1,11 +1,11 @@
 # ========================================
-# AI 爆款文章创作器 - 前端 Dockerfile
+# AI创写工坊 - 前端 Dockerfile
 # ========================================
 
 # ============ 构建阶段 ============
 # 如果拉取失败，请配置 Docker 镜像加速器，或使用以下国内镜像：
 # FROM m.daocloud.io/docker.io/node:22-alpine AS build
-FROM node:22-alpine AS build
+FROM m.daocloud.io/docker.io/node:22-alpine AS build
 
 WORKDIR /app
 
@@ -22,12 +22,12 @@ COPY . .
 # RUN npm run openapi2ts
 
 # 4. 构建生产版本
-RUN npm run build
+RUN npm run pure-build
 
 # ============ 运行阶段 ============
 # 如果拉取失败，请配置 Docker 镜像加速器，或使用以下国内镜像：
 # FROM m.daocloud.io/docker.io/nginx:alpine
-FROM nginx:alpine
+FROM m.daocloud.io/docker.io/nginx:alpine
 
 # 安装 curl（用于健康检查）
 RUN apk add --no-cache curl

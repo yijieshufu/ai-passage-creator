@@ -1,11 +1,11 @@
 # ========================================
-# AI 爆款文章创作器 - 后端 Dockerfile
+# AI创写工坊 - 后端 Dockerfile
 # ========================================
 
 # ============ 构建阶段 ============
 # 如果拉取失败，请配置 Docker 镜像加速器，或使用以下国内镜像：
 # FROM m.daocloud.io/docker.io/maven:3.9-eclipse-temurin-21-alpine AS build
-FROM maven:3.9-eclipse-temurin-21-alpine AS build
+FROM m.daocloud.io/docker.io/maven:3.9-eclipse-temurin-21-alpine AS build
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ RUN mvn clean package -DskipTests -B
 # ============ 运行阶段 ============
 # 如果拉取失败，请配置 Docker 镜像加速器，或使用以下国内镜像：
 # FROM m.daocloud.io/docker.io/eclipse-temurin:21-jre-alpine
-FROM eclipse-temurin:21-jre-alpine
+FROM m.daocloud.io/docker.io/eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 

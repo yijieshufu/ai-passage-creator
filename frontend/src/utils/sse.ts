@@ -1,6 +1,5 @@
 /**
- * SSE å·¥å…·å‡½æ•°
- * @author <a href="https://codefather.cn">ç¼–ç¨‹å¯¼èˆªå­¦ä¹ åœˆ</a>
+ * SSE ¹¤¾ßº¯Êý
  */
 
 export interface SSEMessage {
@@ -16,7 +15,7 @@ export interface SSEOptions {
 }
 
 /**
- * å»ºç«‹ SSE è¿žæŽ¥
+ * ½¨Á¢ SSE Á¬½Ó
  */
 export const connectSSE = (taskId: string, options: SSEOptions): EventSource => {
   const { onMessage, onError, onComplete } = options
@@ -27,19 +26,19 @@ export const connectSSE = (taskId: string, options: SSEOptions): EventSource => 
     try {
       const message: SSEMessage = JSON.parse(event.data)
       onMessage(message)
-      
-      // æ£€æŸ¥æ˜¯å¦å®Œæˆ
+
+      // ¼ì²éÊÇ·ñÍê³É
       if (message.type === 'ALL_COMPLETE' || message.type === 'ERROR') {
         eventSource.close()
         onComplete?.()
       }
     } catch (error) {
-      console.error('SSE æ¶ˆæ¯è§£æžå¤±è´¥:', error)
+      console.error('SSE ÏûÏ¢½âÎöÊ§°Ü:', error)
     }
   }
 
   eventSource.onerror = (error) => {
-    console.error('SSE è¿žæŽ¥é”™è¯¯:', error)
+    console.error('SSE Á¬½Ó´íÎó:', error)
     onError?.(error)
     eventSource.close()
   }
@@ -48,7 +47,7 @@ export const connectSSE = (taskId: string, options: SSEOptions): EventSource => 
 }
 
 /**
- * å…³é—­ SSE è¿žæŽ¥
+ * ¹Ø±Õ SSE Á¬½Ó
  */
 export const closeSSE = (eventSource: EventSource | null) => {
   if (eventSource) {

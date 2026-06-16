@@ -344,4 +344,10 @@ declare namespace API {
     userRole?: string
     createTime?: string
   }
+
+  type BaseResponseRecordString = {
+    code?: number
+    data?: Record<string, string>
+    message?: string
+  }
 }

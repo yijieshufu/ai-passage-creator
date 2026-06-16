@@ -23,6 +23,16 @@ spring:
   ai:
     dashscope:
       api-key: ${DASHSCOPE_API_KEY:}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: gpt-4o
+    ollama:
+      base-url: http://host.docker.internal:11434
+      chat:
+        options:
+          model: llama3
 
 # Pexels API 配置
 pexels:

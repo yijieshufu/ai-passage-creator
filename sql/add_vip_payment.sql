@@ -1,5 +1,5 @@
--- 添加会员和支付功能
--- @author <a href="https://codefather.cn">编程导航学习圈</a>
+-- 添加会员和支付功�?
+-- @author AI��д����
 
 use ai_passage_creator;
 
@@ -7,7 +7,7 @@ use ai_passage_creator;
 ALTER TABLE user 
 ADD COLUMN vipTime DATETIME NULL COMMENT '成为会员时间';
 
--- 2. 创建支付记录表
+-- 2. 创建支付记录�?
 CREATE TABLE IF NOT EXISTS payment_record (
     id BIGINT AUTO_INCREMENT PRIMARY KEY COMMENT '主键',
     userId BIGINT NOT NULL COMMENT '用户ID',
@@ -18,8 +18,8 @@ CREATE TABLE IF NOT EXISTS payment_record (
     status VARCHAR(32) NOT NULL COMMENT '状态：PENDING/SUCCEEDED/FAILED/REFUNDED',
     productType VARCHAR(32) NOT NULL COMMENT '产品类型：VIP_PERMANENT',
     description VARCHAR(256) COMMENT '描述',
-    refundTime DATETIME NULL COMMENT '退款时间',
-    refundReason VARCHAR(512) NULL COMMENT '退款原因',
+    refundTime DATETIME NULL COMMENT '退款时�?,
+    refundReason VARCHAR(512) NULL COMMENT '退款原�?,
     createTime DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     updateTime DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     
@@ -27,4 +27,4 @@ CREATE TABLE IF NOT EXISTS payment_record (
     INDEX idx_stripeSessionId (stripeSessionId),
     INDEX idx_status (status),
     INDEX idx_createTime (createTime)
-) COMMENT '支付记录表' COLLATE = utf8mb4_unicode_ci;
+) COMMENT '支付记录�? COLLATE = utf8mb4_unicode_ci;

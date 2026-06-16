@@ -5,7 +5,7 @@
         <RouterLink to="/" class="logo-link">
           <div class="logo-wrapper">
             <img src="@/assets/logo.png" alt="Logo" class="logo-img" />
-            <h1 class="site-title">AI文章创作器</h1>
+            <h1 class="site-title">AI创写工坊</h1>
           </div>
         </RouterLink>
       </div>
@@ -50,6 +50,11 @@
                   <span>永久会员权益</span>
                 </a-menu-item>
                 <a-menu-divider v-if="isVip" />
+                <a-menu-item key="settings" @click="router.push('/settings')" class="dropdown-item">
+                  <SettingOutlined />
+                  <span>API 密钥配置</span>
+                </a-menu-item>
+                <a-menu-divider />
                 <a-menu-item @click="doLogout" class="dropdown-item">
                   <LogoutOutlined />
                   <span>退出登录</span>
@@ -111,6 +116,11 @@ const originItems = [
     key: '/article/list',
     icon: UnorderedListOutlined,
     label: '历史',
+  },
+  {
+    key: '/settings',
+    icon: SettingOutlined,
+    label: 'API 配置',
   },
   {
     key: '/admin/userManage',
